@@ -392,6 +392,8 @@ def performance_metrics(df, metrics=None, rolling_window=0.1, monthly=False):
     valid_metrics = ['mse', 'rmse', 'mae', 'mape', 'mdape', 'smape', 'coverage']
     if metrics is None:
         metrics = valid_metrics
+    else:
+        metrics = list(metrics)
     if ('yhat_lower' not in df or 'yhat_upper' not in df) and ('coverage' in metrics):
         metrics.remove('coverage')
     if len(set(metrics)) != len(metrics):

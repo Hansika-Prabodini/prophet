@@ -158,7 +158,7 @@ def cross_validation(model, horizon, period=None, initial=None, parallel=None, c
         end_date_minus_horizon = df['ds'].max() - horizon 
         if max(cutoffs) > end_date_minus_horizon: 
             raise ValueError("Maximum cutoff value is greater than end date minus horizon, no value for cross-validation remaining")
-        initial = cutoffs[0] - df['ds'].min()
+        initial = min(cutoffs) - df['ds'].min()
         
     # Check if the initial window 
     # (that is, the amount of time between the start of the history and the first cutoff)
